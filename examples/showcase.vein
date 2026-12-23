@@ -1,0 +1,76 @@
+"""Vein showcase: Python 3 syntax lowered to native Blood 0.0.19."""
+
+Month = Refined[u8, lambda self: 1 <= self <= 12]
+
+
+@derive(Copy, Eq)
+class Point:
+    x: int
+    y: int = 0
+
+    def norm2(self) -> int:
+        return self.x * self.x + self.y * self.y
+
+    def translate(self, dx: int, dy: int):
+        self.x += dx
+        self.y += dy
+
+
+@derive(Copy)
+class Shape(Enum):
+    Dot = None
+    def Circle(r: int): ...
+    def Rect(w: int, h: int): ...
+
+    def area(self) -> int:
+        match self:
+            case Shape.Dot:
+                return 0
+            case Shape.Circle(r=r):
+                return 3 * r * r
+            case Shape.Rect(w=w, h=h):
+                return w * h
+
+
+class DivZero(Error):
+    pass
+
+
+@fails(DivZero)
+@requires(a >= 0)
+def safe_div(a: int, b: int) -> int:
+    if b == 0:
+        raise DivZero()
+    return a // b
+
+
+def main():
+    p = Point(3, 4)
+    p.translate(1, 2)
+    print(f"point=({p.x}, {p.y}) norm2={p.norm2()}")
+
+    shapes = [Shape.Dot, Shape.Circle(5), Shape.Rect(6, 7)]
+    areas = [s.area() for s in shapes]
+    print(f"areas_sum={sum(areas)} last={areas[-1]}")
+
+    evens = [x * x for x in range(1, 7) if x % 2 == 0]
+    for i, v in enumerate(evens):
+        print(f"even[{i}]={v}")
+
+    scores = {"alice": 95, "bob": 88}
+    scores["carol"] = 99
+    print(f"carol={scores.get('carol', 0)} missing={scores.get('dave', -1)}")
+
+    res = 0
+    try:
+        res = safe_div(10, 0)
+    except DivZero:
+        res = -1
+    print(f"safe_div_zero={res}")
+
+    m = Month.check(u8(12))
+    match m:
+        case Some(v):
+            print(f"valid_month={v}")
+        case None:
+            print("invalid_month")

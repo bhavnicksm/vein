@@ -1,0 +1,17 @@
+"""Word frequency counter in Vein."""
+
+
+def count_words(text: str) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for raw in text.split(" "):
+        w = raw.strip()
+        if len(w) == 0:
+            continue
+        prev = counts.get(w, 0)
+        counts[w] = prev + 1
+    return counts
+
+
+sample = "blood runs fast and vein runs on blood"
+freqs = count_words(sample)
+print(f"unique={len(freqs)} blood={freqs.get('blood', 0)} runs={freqs.get('runs', 0)} vein={freqs.get('vein', 0)}")

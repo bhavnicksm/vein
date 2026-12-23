@@ -1,25 +1,25 @@
 <div align="center">
 
-<img src="docs/assets/vein.svg" alt="Vein" width="300">
+<img src="docs/assets/vein.svg" alt="Vein" width="212">
 
-**Python 3 syntax, compiled straight to [Blood](https://blood-lang.org).**
+**Python 3 syntax, compiled straight to Blood.**
 
-[Get started](#get-started) · [Examples](#examples) · [Language mapping](#language-mapping) · [CLI](#cli) · [Limits](#limits)
+[Get started](#get-started) · [Examples](#examples) · [Mapping](#language-mapping) · [CLI](#cli)
 
 </div>
 
 > [!WARNING]
-> **Vein is early pre-alpha — just like [Blood](https://blood-lang.org) — and will change a lot, with no backward compatibility before 1.0.**
-> Vein targets Blood `0.0.19` and inherits Blood's pre-alpha caveats and compiler/ownership gaps. **Do not use it in production.**
+> **Vein is early pre-alpha, like Blood, and will change without backward compatibility before 1.0.**
+> Targets Blood 0.0.19 and inherits its ownership gaps. **Do not use it in production.**
 
-Vein is a high-level programming language with Python 3 syntax that lowers to idiomatic [Blood](https://github.com/anomalyco/blood) source code and compiles to native machine code through the `blood` toolchain.
+Vein is a high-level language with Python 3 syntax. It lowers to [Blood](https://github.com/anomalyco/blood) and compiles to native code.
 
-- **Real Python 3 syntax.** Indentation, `def`, `class`, `match`/`case`, f-strings, list/dict/set comprehensions, negative indexing, and type annotations — parsed with Python 3's own grammar.
-- **Native Blood output.** `vein emit` generates readable `.blood` code; `vein run` and `vein build` compile to native binaries with no Python runtime and no garbage collector.
-- **Ownership without lifetime noise.** `mut[T]`, `move[T]`, and `view[T]` map directly onto Blood's borrow checker. Mutable `self` receivers and `@derive(Copy)` structs are inferred automatically.
-- **Typed effects and errors.** `@needs`, `@fails`, `raise`, `try`/`except`, and `with provide(...)` lower to Blood's effect system, with `std.sys.Stdio` propagated automatically whenever a function calls `print`.
-- **Refinement types and contracts.** `Refined[T, lambda self: ...]`, `@requires`, and `@ensures` compile to Blood `where` types and checked contracts.
-- **Native tests and REPL.** `@test` functions run via `blood test`, and `vein repl` compiles and evaluates snippets interactively.
+- **Real Python 3 syntax.** Indentation, classes, pattern matching, f-strings, comprehensions, and type annotations, parsed with Python's own grammar.
+- **Native Blood output.** `vein emit` prints readable Blood code, and `vein build` compiles standalone native binaries with no Python runtime and no GC.
+- **Compile-time ownership.** Mutable borrows, moves, and views map directly onto Blood's ownership checker with no lifetime parameters.
+- **Typed effects and errors.** Functions declare the services they need and the errors they can raise, so tests can swap them cleanly.
+- **Refinement types and contracts.** Predicates, preconditions, and postconditions compile to Blood checked contracts and `where` types.
+- **Native tests and REPL.** Built-in tests run through `blood test`, and `vein repl` compiles and evaluates snippets interactively.
 
 ## Get started
 

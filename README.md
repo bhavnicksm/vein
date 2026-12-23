@@ -29,7 +29,7 @@ Install [Blood](https://github.com/anomalyco/blood#get-started) (`0.0.19+`), the
 git clone https://github.com/bhavnicksm/vein && cd vein
 pip install -e .
 
-vein run examples/showcase.vein
+vein run examples/basics.vein
 vein test examples/fibonacci.vein
 vein emit examples/wordcount.vein
 ```
@@ -42,39 +42,64 @@ vein emit examples/wordcount.vein
 
 ## Examples
 
-### Structs, enums, and pattern matching
+### Basics: functions, `if`/`elif`/`else`, `for`, and `while`
 
 ```python
-@derive(Copy, Eq)
+def fizzbuzz(n: int):
+    for i in range(1, n + 1):
+        if i % 15 == 0:
+            print("fizzbuzz")
+        elif i % 3 == 0:
+            print("fizz")
+        elif i % 5 == 0:
+            print("buzz")
+        else:
+            print(i)
+
+
+def gcd(a: int, b: int) -> int:
+    x = a
+    y = b
+    while y != 0:
+        tmp = x % y
+        x = y
+        y = tmp
+    return x
+
+
+fizzbuzz(15)
+print(f"gcd(48, 18) = {gcd(48, 18)}")
+```
+
+### Lists, dicts, and comprehensions
+
+```python
+nums = [3, 7, 2, 9, 4, 10]
+evens = [x * x for x in nums if x % 2 == 0]
+
+total = 0
+for i, val in enumerate(evens):
+    total += val
+    print(f"even[{i}] = {val}")
+
+counts: dict[str, int] = {}
+for word in "blood runs fast and vein runs on blood".split(" "):
+    counts[word] = counts.get(word, 0) + 1
+
+if counts.get("blood", 0) > 1:
+    print(f"unique={len(counts)} blood={counts.get('blood', 0)} total={total}")
+```
+
+### Classes, errors, and native tests
+
+```python
 class Point:
     x: int
     y: int = 0
 
-    def translate(self, dx: int, dy: int):
+    def move_by(self, dx: int, dy: int):
         self.x += dx
         self.y += dy
-
-
-@derive(Copy)
-class Shape(Enum):
-    Dot = None
-    def Circle(r: int): ...
-    def Rect(w: int, h: int): ...
-
-    def area(self) -> int:
-        match self:
-            case Shape.Dot:
-                return 0
-            case Shape.Circle(r=r):
-                return 3 * r * r
-            case Shape.Rect(w=w, h=h):
-                return w * h
-```
-
-### Typed errors, contracts, and refinement types
-
-```python
-Month = Refined[u8, lambda self: 1 <= self <= 12]
 
 
 class DivZero(Error):
@@ -82,43 +107,27 @@ class DivZero(Error):
 
 
 @fails(DivZero)
-@requires(a >= 0)
 def safe_div(a: int, b: int) -> int:
     if b == 0:
         raise DivZero()
     return a // b
 
 
-res = 0
-try:
-    res = safe_div(10, 0)
-except DivZero:
-    res = -1
-print(f"res={res} valid={Month.check(u8(12)).is_some()}")
+@test("point and errors")
+def test_basics():
+    p = Point(3, 4)
+    p.move_by(1, 2)
+    assert p.x == 4 and p.y == 6
+
+    res = 0
+    try:
+        res = safe_div(10, 0)
+    except DivZero:
+        res = -1
+    assert res == -1
 ```
 
-### Ownership and native tests
-
-```python
-def append_fibs(out: mut[list[int]], count: int):
-    a = 0
-    b = 1
-    for _ in range(count):
-        out.append(a)
-        nxt = a + b
-        a = b
-        b = nxt
-
-
-@test("fibonacci")
-def test_fib():
-    seq: list[int] = []
-    append_fibs(seq, 7)
-    assert len(seq) == 7
-    assert seq[-1] == 8
-```
-
-Run with `vein test examples/fibonacci.vein` to execute directly on `blood test`.
+Run with `vein run examples/basics.vein` or `vein test examples/fibonacci.vein` to execute directly on `blood`.
 
 ## Language mapping
 
@@ -157,7 +166,7 @@ Compiler errors from `blood` are mapped back to the originating `.vein` source l
 | Directory | Contents |
 |---|---|
 | [`vein/`](vein/) | Type system, analyzer, Blood codegen, toolchain runner, REPL, CLI |
-| [`examples/`](examples/) | Runnable `.vein` programs ([`showcase.vein`](examples/showcase.vein), [`fibonacci.vein`](examples/fibonacci.vein), [`wordcount.vein`](examples/wordcount.vein)) |
+| [`examples/`](examples/) | Runnable `.vein` programs ([`basics.vein`](examples/basics.vein), [`fibonacci.vein`](examples/fibonacci.vein), [`wordcount.vein`](examples/wordcount.vein), [`showcase.vein`](examples/showcase.vein)) |
 | [`tests/`](tests/) | End-to-end tests compiled and executed through `blood 0.0.19` |
 
 Run the test suite:

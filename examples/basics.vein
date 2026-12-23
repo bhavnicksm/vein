@@ -1,0 +1,42 @@
+"""Basic Python in Vein: functions, if/elif/else, for, while, lists, and dicts."""
+
+
+def fizzbuzz(n: int):
+    for i in range(1, n + 1):
+        if i % 15 == 0:
+            print("fizzbuzz")
+        elif i % 3 == 0:
+            print("fizz")
+        elif i % 5 == 0:
+            print("buzz")
+        else:
+            print(i)
+
+
+def gcd(a: int, b: int) -> int:
+    x = a
+    y = b
+    while y != 0:
+        tmp = x % y
+        x = y
+        y = tmp
+    return x
+
+
+def main():
+    fizzbuzz(15)
+
+    print(f"gcd(48, 18) = {gcd(48, 18)}")
+
+    nums = [3, 7, 2, 9, 4, 10]
+    evens = [x * x for x in nums if x % 2 == 0]
+    total = 0
+    for i, val in enumerate(evens):
+        total += val
+        print(f"even[{i}] = {val}")
+    print(f"sum = {total}")
+
+    scores = {"alice": 95, "bob": 88}
+    scores["carol"] = 99
+    if scores.get("carol", 0) > 90:
+        print(f"top score: {scores.get('carol', 0)}")

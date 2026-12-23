@@ -218,6 +218,7 @@ print(greet("blood"))
     def test_examples_run_cleanly(self) -> None:
         examples_dir = Path(__file__).resolve().parent.parent / "examples"
         for name, expected_sub in [
+            ("basics.vein", "gcd(48, 18) = 6"),
             ("showcase.vein", "valid_month=12"),
             ("fibonacci.vein", "fib(9)=34 sum=88"),
             ("wordcount.vein", "unique=6 blood=2 runs=2 vein=1"),
